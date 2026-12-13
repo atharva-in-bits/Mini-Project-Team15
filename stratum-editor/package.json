@@ -1,0 +1,30 @@
+{
+  "name": "stratum-vault",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stratum Legal-Vault: collaborative block-based legal document editor with transactional review locking (PostgreSQL) and cryptographic security (hash-chained Ed25519 audit, AES-256-GCM at rest, TLS)",
+  "type": "module",
+  "scripts": {
+    "db:setup": "node scripts/setup-db.js",
+    "db:reset": "node scripts/setup-db.js --reset",
+    "tls:cert": "node scripts/tls-cert.js",
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test test/",
+    "check:e2e": "node scripts/e2e-check.js",
+    "check:security": "node --test test/e2-e4-storage-security.test.js test/e4-crypto-audit.test.js",
+    "db:show": "node scripts/show-db.js",
+    "check:reconnect": "node scripts/reconnect-check.js",
+    "test:e1": "node --test test/e1-concurrent-edit.test.js",
+    "test:e2": "node --test test/e2-version-history.test.js test/e2-e4-storage-security.test.js",
+    "test:e3": "node --test test/e3-sync-transport.test.js",
+    "test:e4": "node --test test/e4-crypto-audit.test.js test/e2-e4-storage-security.test.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "selfsigned": "^2.4.1",
+    "ws": "^8.18.0"
+  }
+}
