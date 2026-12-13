@@ -1,0 +1,298 @@
+{
+  "engine": "E4",
+  "name": "Concurrency-Controlled Cryptographic Audit Engine",
+  "course": "Cryptography & Operating Systems",
+  "owner": "Sai",
+  "cryptoBenchmarkVectors": [
+    {
+      "plaintext": "Clause 1.1: All intellectual property rights shall vest solely in the Company.",
+      "aad": "block:b004-cl-1",
+      "description": "Block-level encryption bound to unique block ID",
+      "ciphertext": "v1.VWIBftqCiznnJOJjo1X0SA7e2j5+hCJqb7f98bEO5NZdbE1TPqJeHLMn+yjFpb3XDYKOrRf5DybD85Ey+kQiYI74QrZDcukWhkykWJmuV3QZzOa7+BqcClf6fqtjgCjMdseb4SrsguLsjg==",
+      "sha256Plaintext": "f1e29962e731db02fbfc32cea014d766d6aceea72f90e42d6a44d334d05a6b60"
+    },
+    {
+      "plaintext": "[{\"t\":\"text\",\"id\":\"b004-cl-1\",\"op\":[0,\"Confidential Information: \",10]}]",
+      "aad": "ops:doc-nda-001:rev-1",
+      "description": "Operation-log batch encryption bound to document ID and revision",
+      "ciphertext": "v1.nVthRwNocm7MSsukDwOZwpOjS6eSbr9IBme52yoNTxoXRnUj7Aw4jeOcK1zM4xTUF78ogDaSyrkNrJprJGZ+3zFtHo7zZDW4tEZsXpCRqAGyNqdflYbEwEAzexQEzsq5L3kbGw==",
+      "sha256Plaintext": "ef628f4da904e43e697c917b625534a40bc96f095a90663c2d2bf759cde1551d"
+    },
+    {
+      "plaintext": "This agreement shall be signed electronically under Ed25519 digital signatures.",
+      "aad": "block:b011-sig-1",
+      "description": "Signature block encryption at rest",
+      "ciphertext": "v1.ug7R+pQRkAHFh41PsIbFyzCFKQ5L8OJLx1YyrViQeALEt/cDOJaW5ydynydw6xgH1FJX7XPRzibnXOy9pq+/Ayu5+IudG39w9JauoXK3GgbXf1/TNcawa/VVgOEK5Nexq/vJeqRWVwCDRCk=",
+      "sha256Plaintext": "08e5c13f2cddeccc50492fbe9e03e7ab2fada1ee13fe2116ea209ecd73d346ba"
+    }
+  ],
+  "authenticAuditLog": [
+    {
+      "document_id": "doc-nda-001",
+      "seq": 1,
+      "event_type": "document_created",
+      "actor_id": "u-owner-01",
+      "payload": {
+        "title": "Mutual NDA",
+        "initial_state_hash": "ac1b5c0961a7269b6a053ee64276ed0e20a7f48aefb9f67519539d23aaf10149"
+      },
+      "recorded_at": "2026-11-23T10:23:10.599Z",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "entry_hash": "34430dc03fd2eea65ac256cab0289494adc4d9996baa6e69a06d85b26974ab3e",
+      "signature": "/lOnbafvtMNflB3HryPso3XkwAOwqeI72FWSVVM3l98OAXgpz7PrtXTxXY9tQ/pdxhKF/Nv4b13epYFDoZgtAA=="
+    },
+    {
+      "document_id": "doc-nda-001",
+      "seq": 2,
+      "event_type": "member_added",
+      "actor_id": "u-owner-01",
+      "payload": {
+        "username": "varun_legal",
+        "role": "editor"
+      },
+      "recorded_at": "2026-11-23T10:24:10.604Z",
+      "prev_hash": "34430dc03fd2eea65ac256cab0289494adc4d9996baa6e69a06d85b26974ab3e",
+      "entry_hash": "02f2d54c09d15386d5eef701d5771fd1a74bf8ceab08ef8b3061d09d42deafcf",
+      "signature": "HGVvt17F/BtIl/2ssuZxWB0HIBIIR1E4wQZ+TbH0907RcRI6myZQUI4UYUk9eqv26bJXoiwHCTEMse0eBTlLDA=="
+    },
+    {
+      "document_id": "doc-nda-001",
+      "seq": 3,
+      "event_type": "member_added",
+      "actor_id": "u-owner-01",
+      "payload": {
+        "username": "sai_compliance",
+        "role": "reviewer"
+      },
+      "recorded_at": "2026-11-23T10:25:10.604Z",
+      "prev_hash": "02f2d54c09d15386d5eef701d5771fd1a74bf8ceab08ef8b3061d09d42deafcf",
+      "entry_hash": "f96ab25ce3b5ad515fad2354bae983cfc6e22d9f00ac022ee9ad9eead1190013",
+      "signature": "4DyKKTPG09srDWHQfwB/MqgDQXzGeF5OGh1QutmiTNfHIMU1eZU5lot/YUUBnAKzaKdgnFxdmcwCKJwS5CJLBw=="
+    },
+    {
+      "document_id": "doc-nda-001",
+      "seq": 4,
+      "event_type": "member_added",
+      "actor_id": "u-owner-01",
+      "payload": {
+        "username": "pruthvi_client",
+        "role": "viewer"
+      },
+      "recorded_at": "2026-11-23T10:26:10.604Z",
+      "prev_hash": "f96ab25ce3b5ad515fad2354bae983cfc6e22d9f00ac022ee9ad9eead1190013",
+      "entry_hash": "a1a6de6d66baf5e6b6b424a39fcd2084a2c0e621224624ea0d2d9d75f6de2389",
+      "signature": "5kloVKRdXJCmNqLP1By1tnZ5nWlI5Sn6gYQG7QISHes+MkUPNZIOjjhLBBaxqZhS51wtmU9Z4o8UoYL+l8BuDg=="
+    },
+    {
+      "document_id": "doc-nda-001",
+      "seq": 5,
+      "event_type": "edit",
+      "actor_id": "u-owner-01",
+      "payload": {
+        "revision": 1,
+        "ops_hash": "d1af9f68a3fd15b349a40d01c4efbd40a95c5557a2ea53f031a0826908d447be"
+      },
+      "recorded_at": "2026-11-23T10:27:10.604Z",
+      "prev_hash": "a1a6de6d66baf5e6b6b424a39fcd2084a2c0e621224624ea0d2d9d75f6de2389",
+      "entry_hash": "5ab0287fd98f09d7e357ee4768a3d74b1dd5e47e5f014bf36bf82e7ed9bcc4a8",
+      "signature": "j25sUDCcI7Lk/wnPoWXXLYkVCacFU6/6ToTXmuZWGGaRG4n9fbcCsX8uR3mZkQjNgpTSWTsLdseQCebfX5spDg=="
+    },
+    {
+      "document_id": "doc-nda-001",
+      "seq": 6,
+      "event_type": "edit",
+      "actor_id": "u-editor-02",
+      "payload": {
+        "revision": 2,
+        "ops_hash": "0dee215dd5bf5f35d188aadc5a5ad962c614e1cb96ad372c91ae69cdc9aa981f"
+      },
+      "recorded_at": "2026-11-23T10:28:10.605Z",
+      "prev_hash": "5ab0287fd98f09d7e357ee4768a3d74b1dd5e47e5f014bf36bf82e7ed9bcc4a8",
+      "entry_hash": "60af8227c05f92bc0662403828d13cd7b5254c8afc35be846702c6556cafea08",
+      "signature": "Uk9+diK9SlhP5U4eWk+9N5Ze26SDhJUxavUmtisqxvH96SldgjoPtOmf2W8dpy8kpeUc4hqUfNkaqHXK6xjHDg=="
+    },
+    {
+      "document_id": "doc-nda-001",
+      "seq": 7,
+      "event_type": "review_submitted",
+      "actor_id": "u-editor-02",
+      "payload": {
+        "block_id": "b004-cl-1",
+        "hash": "c5e4d8441a9f6e60859d61ccd7ebd0da58d1484f3b8044bd5afbf4a6e2dcf448"
+      },
+      "recorded_at": "2026-11-23T10:29:10.605Z",
+      "prev_hash": "60af8227c05f92bc0662403828d13cd7b5254c8afc35be846702c6556cafea08",
+      "entry_hash": "7cd1da4f4de9cf8d26dd72db5f1a7f24c619ee5a567e522707974c5997d0520b",
+      "signature": "HMKm9s0r0UUutpiaVx+l5K4r0k9BpMNFQeYqkDztiQNLk04pxt47+THIDY5Jmt2yT1INThaTeDv4y5HQtL8ZDQ=="
+    },
+    {
+      "document_id": "doc-nda-001",
+      "seq": 8,
+      "event_type": "review_approved",
+      "actor_id": "u-reviewer-03",
+      "payload": {
+        "block_id": "b004-cl-1",
+        "hash": "c5e4d8441a9f6e60859d61ccd7ebd0da58d1484f3b8044bd5afbf4a6e2dcf448"
+      },
+      "recorded_at": "2026-11-23T10:30:10.605Z",
+      "prev_hash": "7cd1da4f4de9cf8d26dd72db5f1a7f24c619ee5a567e522707974c5997d0520b",
+      "entry_hash": "d0b3ee485a92a8198066e916209bd0d63593be9008e11906b9294620fcb95e63",
+      "signature": "9ArY/Q6Yc1uAZm8o7aful22K36rdYblq/5HUc4X1WXTziApWYZLS2yfjqf8BuWt/XVpk9eLg55+qKWHiecNyCg=="
+    },
+    {
+      "document_id": "doc-nda-001",
+      "seq": 9,
+      "event_type": "version_named",
+      "actor_id": "u-owner-01",
+      "payload": {
+        "revision": 2,
+        "name": "Client Final v1"
+      },
+      "recorded_at": "2026-11-23T10:31:10.605Z",
+      "prev_hash": "d0b3ee485a92a8198066e916209bd0d63593be9008e11906b9294620fcb95e63",
+      "entry_hash": "6c0b75d3e7173b1bd395dc41bfa604f6c6be3a93af33dc302cc13ebfd309c411",
+      "signature": "loxnB5jAFBkE0NoewXcTisNGwdRKfTKGSnPnPApjwnMZigrEXzco2DwIQG+rIZQ5Hof593lmeagIl/QkeG5GAg=="
+    },
+    {
+      "document_id": "doc-nda-001",
+      "seq": 10,
+      "event_type": "edit",
+      "actor_id": "u-editor-02",
+      "payload": {
+        "revision": 3,
+        "ops_hash": "6480b084d4a5ead0b878f24d579a979a24485d7f677256545e3ad317e3c73a9a"
+      },
+      "recorded_at": "2026-11-23T10:32:10.605Z",
+      "prev_hash": "6c0b75d3e7173b1bd395dc41bfa604f6c6be3a93af33dc302cc13ebfd309c411",
+      "entry_hash": "37eaa6707c8af88737df1c508e7284d1b149df147fc4b0c434a760274501151b",
+      "signature": "KTaqyCZdtsI/5YYvyADwcnKg3rJxgo8CaN2Qtmy9ilBnHdLea4YtV2a7mS7YAjA+4Hb2s5nZV5yNyQWyDaHvAg=="
+    },
+    {
+      "document_id": "doc-nda-001",
+      "seq": 11,
+      "event_type": "review_submitted",
+      "actor_id": "u-editor-02",
+      "payload": {
+        "block_id": "b008-cl-2",
+        "hash": "7384ab5ea25e0f686227a48ed297509d415ec968f876565b6ffba25ae14eb007"
+      },
+      "recorded_at": "2026-11-23T10:33:10.605Z",
+      "prev_hash": "37eaa6707c8af88737df1c508e7284d1b149df147fc4b0c434a760274501151b",
+      "entry_hash": "86badcbda0ec878c18f1c146791d2668f03b5b0f75fd4b6f64201cda25caab58",
+      "signature": "BaijwoPU3hi5bF4L/ZooedPBJ316F9S0txNa+t0bP9y/Re7SsACAmmUHW6KILrGkzpIlsUmOeWmW0Elv5NRqDg=="
+    },
+    {
+      "document_id": "doc-nda-001",
+      "seq": 12,
+      "event_type": "review_rejected",
+      "actor_id": "u-reviewer-03",
+      "payload": {
+        "block_id": "b008-cl-2",
+        "hash": "7384ab5ea25e0f686227a48ed297509d415ec968f876565b6ffba25ae14eb007",
+        "comment": "Need stricter standard"
+      },
+      "recorded_at": "2026-11-23T10:34:10.605Z",
+      "prev_hash": "86badcbda0ec878c18f1c146791d2668f03b5b0f75fd4b6f64201cda25caab58",
+      "entry_hash": "be974ab0bfd9818ac58159ce41ef844c261cc2bbfcfabf141109eb63c2f1546d",
+      "signature": "Le0G713GCe5T0K3uZ5uNQpgYV9JSp1IkbjrLe453mNjlVwOAFS8ROLVdLUyu6TzYGXiGQc2wuqOHNjislv2jAQ=="
+    },
+    {
+      "document_id": "doc-nda-001",
+      "seq": 13,
+      "event_type": "edit",
+      "actor_id": "u-editor-02",
+      "payload": {
+        "revision": 4,
+        "ops_hash": "144ea264c436e052242192b53a4200d41f3eebde951189e1fef0f2e03232f072"
+      },
+      "recorded_at": "2026-11-23T10:35:10.605Z",
+      "prev_hash": "be974ab0bfd9818ac58159ce41ef844c261cc2bbfcfabf141109eb63c2f1546d",
+      "entry_hash": "327e1025724eda82739135941d01c137c4c0ff9d28016b01de759a377a452411",
+      "signature": "4BUJGGIS5K79iJ1MDiVh5JMrV4neVhCoACiU8uBSzo/ScsvSHi4IEc98ZEZ9yuW0+gv6WLCbBeJ2ylTPWijXBg=="
+    },
+    {
+      "document_id": "doc-nda-001",
+      "seq": 14,
+      "event_type": "review_submitted",
+      "actor_id": "u-editor-02",
+      "payload": {
+        "block_id": "b008-cl-2",
+        "hash": "4871db1f34639fead7f09310a7a005cd547754bf1adb9d4e1a9b05611f6dcdd1"
+      },
+      "recorded_at": "2026-11-23T10:36:10.605Z",
+      "prev_hash": "327e1025724eda82739135941d01c137c4c0ff9d28016b01de759a377a452411",
+      "entry_hash": "553342a340aa5657da6b75cea6ef0151a84f757f37b17147fc532f6c69446795",
+      "signature": "jk/Zv0D56V4EL/D1mmxyUwSTVoNBULdhgzCCuEGDb1MRT9MN9iCxGOQItrWTNqSrfyM0ln3Vmv9VdRxP0nBIBg=="
+    },
+    {
+      "document_id": "doc-nda-001",
+      "seq": 15,
+      "event_type": "review_approved",
+      "actor_id": "u-reviewer-03",
+      "payload": {
+        "block_id": "b008-cl-2",
+        "hash": "4871db1f34639fead7f09310a7a005cd547754bf1adb9d4e1a9b05611f6dcdd1"
+      },
+      "recorded_at": "2026-11-23T10:37:10.605Z",
+      "prev_hash": "553342a340aa5657da6b75cea6ef0151a84f757f37b17147fc532f6c69446795",
+      "entry_hash": "60c711982daea3cf37041536ccd4c1d335dd1538257c05c853be04de0872db30",
+      "signature": "fPk9QiT1Z25rs9HQO7NLgZStpx2e+v0G82Bt7p8N5zIeGan4xFaNJdgxSF7wmJwURLx7kMFagnYkm4dB1E9mDw=="
+    }
+  ],
+  "tamperAttackVectors": [
+    {
+      "id": "tamper-01-modified-prev-hash",
+      "type": "prev_hash",
+      "targetSeq": 5,
+      "expectedIssue": "prev_hash mismatch"
+    },
+    {
+      "id": "tamper-02-modified-payload",
+      "type": "payload",
+      "targetSeq": 8,
+      "expectedIssue": "entry_hash mismatch or signature invalid"
+    },
+    {
+      "id": "tamper-03-forged-actor",
+      "type": "actor",
+      "targetSeq": 3,
+      "expectedIssue": "entry_hash mismatch or signature invalid"
+    },
+    {
+      "id": "tamper-04-altered-seq-gap",
+      "type": "seq",
+      "targetSeq": 7,
+      "expectedIssue": "sequence gap or entry_hash mismatch"
+    },
+    {
+      "id": "tamper-05-corrupted-signature-bit",
+      "type": "signature",
+      "targetSeq": 9,
+      "expectedIssue": "signature invalid"
+    },
+    {
+      "id": "tamper-06-altered-event-type",
+      "type": "event_type",
+      "targetSeq": 12,
+      "expectedIssue": "entry_hash mismatch or signature invalid"
+    },
+    {
+      "id": "tamper-07-altered-timestamp",
+      "type": "timestamp",
+      "targetSeq": 10,
+      "expectedIssue": "entry_hash mismatch or signature invalid"
+    },
+    {
+      "id": "tamper-08-aes-gcm-flipped-bit",
+      "type": "ciphertext",
+      "targetSeq": null,
+      "expectedIssue": "tampered ciphertext or GCM tag failure"
+    },
+    {
+      "id": "tamper-09-aes-gcm-wrong-aad",
+      "type": "aad_swap",
+      "targetSeq": null,
+      "expectedIssue": "associated data mismatch"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "engine": "E3",
+  "name": "Real-Time Sync & Secure Transport Engine",
+  "course": "Computer Networks",
+  "owner": "Varun",
+  "userAccounts": [
+    {
+      "userId": "u-owner-01",
+      "username": "atharva_admin",
+      "name": "Atharva",
+      "role": "owner",
+      "passwordRaw": "SecretOwner#2026"
+    },
+    {
+      "userId": "u-editor-02",
+      "username": "varun_legal",
+      "name": "Varun",
+      "role": "editor",
+      "passwordRaw": "SecretEditor#2026"
+    },
+    {
+      "userId": "u-reviewer-03",
+      "username": "sai_compliance",
+      "name": "Sai",
+      "role": "reviewer",
+      "passwordRaw": "SecretReviewer#2026"
+    },
+    {
+      "userId": "u-viewer-04",
+      "username": "pruthvi_client",
+      "name": "Pruthvi",
+      "role": "viewer",
+      "passwordRaw": "SecretViewer#2026"
+    },
+    {
+      "userId": "u-outsider-05",
+      "username": "mallory_attacker",
+      "name": "Mallory",
+      "role": "none",
+      "passwordRaw": "MalloryPass#666"
+    }
+  ],
+  "rbacPermissionMatrix": {
+    "owner": {
+      "canEdit": true,
+      "canSubmitReview": true,
+      "canApproveReject": false,
+      "canReopen": true,
+      "canManageMembers": true,
+      "canAudit": true
+    },
+    "editor": {
+      "canEdit": true,
+      "canSubmitReview": true,
+      "canApproveReject": false,
+      "canReopen": false,
+      "canManageMembers": false,
+      "canAudit": true
+    },
+    "reviewer": {
+      "canEdit": false,
+      "canSubmitReview": false,
+      "canApproveReject": true,
+      "canReopen": false,
+      "canManageMembers": false,
+      "canAudit": true
+    },
+    "viewer": {
+      "canEdit": false,
+      "canSubmitReview": false,
+      "canApproveReject": false,
+      "canReopen": false,
+      "canManageMembers": false,
+      "canAudit": false
+    }
+  },
+  "wsMessageSequences": [
+    {
+      "testCase": "ws-01-handshake-and-snapshot",
+      "clientMessage": {
+        "type": "hello",
+        "docId": "doc-nda-001",
+        "clientId": "c-ath-01",
+        "rev": null
+      },
+      "expectedServerResponse": [
+        "role",
+        "snapshot"
+      ]
+    },
+    {
+      "testCase": "ws-02-reconnect-gap-replay",
+      "description": "Client lost connection at revision 2; reconnects with rev=2 and requests missing batches 3..5",
+      "clientMessage": {
+        "type": "hello",
+        "docId": "doc-nda-001",
+        "clientId": "c-ath-01",
+        "rev": 2
+      },
+      "expectedReplayRevs": [
+        3,
+        4,
+        5
+      ],
+      "expectedTerminalMessage": "ready"
+    },
+    {
+      "testCase": "ws-03-viewer-edit-rejection",
+      "description": "Client with viewer role transmits an editing operation",
+      "clientMessage": {
+        "type": "ops",
+        "baseRev": 5,
+        "seq": 1,
+        "ops": [
+          {
+            "t": "text",
+            "id": "b004-cl-1",
+            "op": [
+              10,
+              "HACKED",
+              20
+            ]
+          }
+        ]
+      },
+      "expectedServerResponse": {
+        "type": "error",
+        "code": "FORBIDDEN",
+        "pattern": {}
+      }
+    },
+    {
+      "testCase": "ws-04-cross-origin-hijack-prevention",
+      "headers": {
+        "origin": "http://malicious-external-site.com",
+        "cookie": "stratum_session=dummy"
+      },
+      "expectedStatus": 401
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "engine": "E2",
+  "name": "Transactional Review & Version Store Engine",
+  "course": "DBMS",
+  "owner": "Pruthvi",
+  "reviewWorkflowCases": [
+    {
+      "caseId": "rev-01-full-lifecycle-approval",
+      "clauseId": "cl-conf-101",
+      "title": "Proprietary Remedies Clause",
+      "initialText": "Injunctions and specific performance may be sought without posting bond.",
+      "contentHash": "253512026342cd23e06e40f9911811d98bd3d747321dbf54574f2bd3604caa2e",
+      "transitions": [
+        {
+          "action": "submit",
+          "actor": "user-varun",
+          "role": "editor",
+          "fromStatus": "draft",
+          "toStatus": "under_review",
+          "isLocked": true
+        },
+        {
+          "action": "approve",
+          "actor": "user-sai",
+          "role": "reviewer",
+          "fromStatus": "under_review",
+          "toStatus": "approved",
+          "isLocked": true
+        },
+        {
+          "action": "reopen",
+          "actor": "user-atharva",
+          "role": "owner",
+          "fromStatus": "approved",
+          "toStatus": "draft",
+          "isLocked": false
+        }
+      ]
+    },
+    {
+      "caseId": "rev-02-rejection-and-revision",
+      "clauseId": "cl-indemn-102",
+      "title": "Indemnity Cap Clause",
+      "initialText": "The total liability of Supplier shall be limited to $5,000.",
+      "contentHash": "4ba4c09a3d87d069edfc41f742744c9fc46978cea157bb2013ff4cb19c220746",
+      "transitions": [
+        {
+          "action": "submit",
+          "actor": "user-varun",
+          "role": "editor",
+          "fromStatus": "draft",
+          "toStatus": "under_review",
+          "isLocked": true
+        },
+        {
+          "action": "reject",
+          "actor": "user-sai",
+          "role": "reviewer",
+          "fromStatus": "under_review",
+          "toStatus": "rejected",
+          "comment": "Liability cap is unreasonably low. Must equal 12 months fees ($120,000).",
+          "isLocked": false
+        },
+        {
+          "action": "edit_and_resubmit",
+          "actor": "user-varun",
+          "role": "editor",
+          "newText": "The total liability of Supplier shall be limited to fees paid in preceding 12 months.",
+          "newContentHash": "6d74bacc0df337f14d828313199024fd58c66a43a82d82446ba63882023b546f",
+          "toStatus": "under_review",
+          "isLocked": true
+        }
+      ]
+    },
+    {
+      "caseId": "rev-03-stale-hash-rejection",
+      "clauseId": "cl-term-103",
+      "title": "Termination for Convenience",
+      "initialText": "Either party may terminate this agreement upon 30 days notice.",
+      "tamperedHash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "expectedOutcome": "REJECT_CONTENT_HASH_MISMATCH"
+    }
+  ],
+  "milestoneReplayDataset": [
+    {
+      "milestoneId": "ms-01",
+      "author": "user-atharva",
+      "authorName": "Atharva (Owner)",
+      "revisions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "startTime": "2026-11-23T10:00:00.000Z",
+      "endTime": "2026-11-23T10:06:30.000Z",
+      "namedVersion": "Initial Draft v0.1",
+      "summary": "Created NDA structure, Article 1 and Article 2 headings"
+    },
+    {
+      "milestoneId": "ms-02",
+      "author": "user-varun",
+      "authorName": "Varun (Editor)",
+      "revisions": [
+        5,
+        6,
+        7
+      ],
+      "startTime": "2026-11-23T10:25:00.000Z",
+      "endTime": "2026-11-23T10:31:00.000Z",
+      "namedVersion": "Draft v1.0 (Ready for Review)",
+      "summary": "Populated clauses 1.1, 1.2, and 2.1 definitions"
+    },
+    {
+      "milestoneId": "ms-03",
+      "author": "user-sai",
+      "authorName": "Sai (Reviewer)",
+      "revisions": [
+        8,
+        9
+      ],
+      "startTime": "2026-11-23T11:00:00.000Z",
+      "endTime": "2026-11-23T11:04:12.000Z",
+      "namedVersion": "Execution Ready Copy",
+      "summary": "Formal clause review approvals and audit sign-off"
+    }
+  ],
+  "acidCrashStages": [
+    {
+      "stage": "after_document",
+      "description": "Simulated crash right after updating documents table"
+    },
+    {
+      "stage": "after_operations",
+      "description": "Simulated crash after inserting encrypted ops"
+    },
+    {
+      "stage": "after_blocks",
+      "description": "Simulated crash after block versions upsert"
+    },
+    {
+      "stage": "before_commit",
+      "description": "Simulated crash immediately prior to SQL COMMIT"
+    }
+  ]
+}

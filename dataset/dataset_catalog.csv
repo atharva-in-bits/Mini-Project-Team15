@@ -1,0 +1,13 @@
+Engine_ID,Engine_Name,Academic_Course,Owner,Component_Tested,Record_Count,File_Location
+E1,Concurrent Edit Resolution Engine,DSA / DAA,Atharva,Legal Contracts & Blocks,2 contracts / 18 blocks,dataset/e1_concurrent_ops_dataset.json
+E1,Concurrent Edit Resolution Engine,DSA / DAA,Atharva,Concurrent OT Conflict Pairs,4 scenarios,dataset/e1_concurrent_ops_dataset.json
+E1,Concurrent Edit Resolution Engine,DSA / DAA,Atharva,Burst Typing Keystroke Streams,2 burst streams,dataset/e1_concurrent_ops_dataset.json
+E1,Concurrent Edit Resolution Engine,DSA / DAA,Atharva,Word Diff LCS Benchmarks,2 text pairs,dataset/e1_concurrent_ops_dataset.json
+E2,Transactional Review & Version Store,DBMS,Pruthvi,Clause Review Lifecycles,3 full workflows,dataset/e2_review_store_dataset.json
+E2,Transactional Review & Version Store,DBMS,Pruthvi,Milestone History Replay,3 milestones (9 revisions),dataset/e2_review_store_dataset.json
+E2,Transactional Review & Version Store,DBMS,Pruthvi,ACID Crash Stage Checkpoints,4 rollback points,dataset/e2_review_store_dataset.json
+E3,Real-Time Sync & Secure Transport,Computer Networks,Varun,RBAC Account Register,5 accounts (4 roles),dataset/e3_transport_sync_dataset.json
+E3,Real-Time Sync & Secure Transport,Computer Networks,Varun,WebSocket Message Traces,4 protocol sequences,dataset/e3_transport_sync_dataset.json
+E4,Concurrency-Controlled Cryptographic Audit,Cryptography & OS,Sai,AES-256-GCM + AAD Vectors,3 encrypted blocks/ops,dataset/e4_crypto_audit_dataset.json
+E4,Concurrency-Controlled Cryptographic Audit,Cryptography & OS,Sai,Signed Audit Hash Chain,15 chained Ed25519 blocks,dataset/e4_crypto_audit_dataset.json
+E4,Concurrency-Controlled Cryptographic Audit,Cryptography & OS,Sai,Tamper Attack Test Vectors,9 injected attacks,dataset/e4_crypto_audit_dataset.json

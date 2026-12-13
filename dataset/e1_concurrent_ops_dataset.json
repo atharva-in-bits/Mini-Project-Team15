@@ -1,0 +1,321 @@
+{
+  "engine": "E1",
+  "name": "Concurrent Edit Resolution Engine",
+  "course": "DSA / DAA",
+  "owner": "Atharva",
+  "sampleContracts": [
+    {
+      "docId": "doc-nda-001",
+      "title": "Mutual Non-Disclosure Agreement (MNDA)",
+      "category": "Commercial Confidentiality",
+      "blocks": [
+        {
+          "id": "b001-rec-1",
+          "type": "recital",
+          "text": "WHEREAS, the Parties wish to explore a potential business relationship of mutual interest;"
+        },
+        {
+          "id": "b002-rec-2",
+          "type": "recital",
+          "text": "WHEREAS, in connection with such relationship, each Party may disclose proprietary confidential information to the other Party;"
+        },
+        {
+          "id": "b003-art-1",
+          "type": "heading_1",
+          "text": "1. Definition of Confidential Information"
+        },
+        {
+          "id": "b004-cl-1",
+          "type": "numbered_list",
+          "text": "Confidential Information shall include all technical, financial, and business data disclosed by the Disclosing Party."
+        },
+        {
+          "id": "b005-sub-1",
+          "type": "sub_clause",
+          "text": "(a) Source code, system architectures, and software specifications."
+        },
+        {
+          "id": "b006-sub-2",
+          "type": "sub_clause",
+          "text": "(b) Customer lists, fee structures, and commercial marketing strategies."
+        },
+        {
+          "id": "b007-art-2",
+          "type": "heading_1",
+          "text": "2. Obligations of Receiving Party"
+        },
+        {
+          "id": "b008-cl-2",
+          "type": "numbered_list",
+          "text": "The Receiving Party agrees to protect the Confidential Information using the same degree of care as its own proprietary material, but no less than reasonable care."
+        },
+        {
+          "id": "b009-art-3",
+          "type": "heading_1",
+          "text": "3. Term and Termination"
+        },
+        {
+          "id": "b010-cl-3",
+          "type": "numbered_list",
+          "text": "This Agreement shall remain in effect for a period of five (5) years from the Effective Date unless terminated earlier by written mutual consent."
+        },
+        {
+          "id": "b011-sig-1",
+          "type": "signature",
+          "text": "IN WITNESS WHEREOF, the authorized representatives have executed this Agreement."
+        }
+      ]
+    },
+    {
+      "docId": "doc-msa-002",
+      "title": "Master Professional Services Agreement (MSA)",
+      "category": "Enterprise IT Services",
+      "blocks": [
+        {
+          "id": "b101-art-1",
+          "type": "heading_1",
+          "text": "1. Provision of Professional Services"
+        },
+        {
+          "id": "b102-cl-1",
+          "type": "numbered_list",
+          "text": "Service Provider shall deliver the cloud architecture and distributed ledger engineering services as set forth in Exhibit A."
+        },
+        {
+          "id": "b103-art-2",
+          "type": "heading_1",
+          "text": "2. Payment Terms and Invoicing"
+        },
+        {
+          "id": "b104-cl-2",
+          "type": "numbered_list",
+          "text": "Client agrees to pay all undisputed invoices within thirty (30) business days following receipt of statement."
+        },
+        {
+          "id": "b105-art-3",
+          "type": "heading_1",
+          "text": "3. Warranties and SLAs"
+        },
+        {
+          "id": "b106-cl-3",
+          "type": "numbered_list",
+          "text": "Provider warrants that all deliverables will conform to specified performance benchmarks with 99.9% uptime availability."
+        },
+        {
+          "id": "b107-sig-1",
+          "type": "signature",
+          "text": "Executed by both Parties as of the Effective Date."
+        }
+      ]
+    }
+  ],
+  "concurrentOpPairs": [
+    {
+      "scenarioId": "sc-01-conflicting-inserts",
+      "description": "Two users inserting different words at the exact same caret position in clause 1.1",
+      "initialText": "The Receiving Party shall protect all Confidential Information.",
+      "userA": {
+        "userId": "user-atharva",
+        "name": "Atharva (Owner)",
+        "clientText": "The Receiving Party shall diligently protect all Confidential Information.",
+        "op": [
+          26,
+          "diligently ",
+          37
+        ]
+      },
+      "userB": {
+        "userId": "user-varun",
+        "name": "Varun (Editor)",
+        "clientText": "The Receiving Party shall strictly protect all Confidential Information.",
+        "op": [
+          26,
+          "strictly ",
+          37
+        ]
+      }
+    },
+    {
+      "scenarioId": "sc-02-concurrent-insert-and-delete",
+      "description": "User A inserts a warranty modifier while User B deletes the period at the end",
+      "initialText": "Payment shall be made within thirty days.",
+      "userA": {
+        "userId": "user-atharva",
+        "name": "Atharva (Owner)",
+        "clientText": "Payment shall be made strictly within thirty days.",
+        "op": [
+          22,
+          "strictly ",
+          19
+        ]
+      },
+      "userB": {
+        "userId": "user-varun",
+        "name": "Varun (Editor)",
+        "clientText": "Payment shall be made within thirty days without offset.",
+        "op": [
+          40,
+          " without offset",
+          1
+        ]
+      }
+    },
+    {
+      "scenarioId": "sc-03-overlapping-deletions",
+      "description": "Two users concurrently deleting overlapping portions of a clause",
+      "initialText": "This clause may be amended by written consent of both parties.",
+      "userA": {
+        "userId": "user-atharva",
+        "name": "Atharva (Owner)",
+        "clientText": "This clause may be amended by consent.",
+        "op": [
+          30,
+          "consent",
+          -31,
+          1
+        ]
+      },
+      "userB": {
+        "userId": "user-varun",
+        "name": "Varun (Editor)",
+        "clientText": "This clause may be amended of both parties.",
+        "op": [
+          27,
+          -19,
+          16
+        ]
+      }
+    },
+    {
+      "scenarioId": "sc-04-caret-boundary-surrogates",
+      "description": "Insertions at emoji / UTF-16 surrogate boundaries to test safe index splitting",
+      "initialText": "Approved legal clause status: 🔒 Verified.",
+      "userA": {
+        "userId": "user-atharva",
+        "name": "Atharva (Owner)",
+        "clientText": "Approved legal clause status: 🔒 (Ed25519) Verified.",
+        "op": [
+          33,
+          "(Ed25519) ",
+          9
+        ]
+      },
+      "userB": {
+        "userId": "user-varun",
+        "name": "Varun (Editor)",
+        "clientText": "Approved legal clause status: 🔒 Verified and Signed.",
+        "op": [
+          41,
+          " and Signed",
+          1
+        ]
+      }
+    }
+  ],
+  "typingBursts": [
+    {
+      "burstId": "burst-01",
+      "blockId": "b004-cl-1",
+      "initialText": "",
+      "targetText": "Confidential Information includes trade secrets.",
+      "keystrokes": [
+        "C",
+        "o",
+        "n",
+        "f",
+        "i",
+        "d",
+        "e",
+        "n",
+        "t",
+        "i",
+        "a",
+        "l",
+        " ",
+        "I",
+        "n",
+        "f",
+        "o",
+        "r",
+        "m",
+        "a",
+        "t",
+        "i",
+        "o",
+        "n",
+        " ",
+        "i",
+        "n",
+        "c",
+        "l",
+        "u",
+        "d",
+        "e",
+        "s",
+        " ",
+        "t",
+        "r",
+        "a",
+        "d",
+        "e",
+        " ",
+        "s",
+        "e",
+        "c",
+        "r",
+        "e",
+        "t",
+        "s",
+        "."
+      ]
+    },
+    {
+      "burstId": "burst-02",
+      "blockId": "b104-cl-2",
+      "initialText": "Fees are due net 30.",
+      "targetText": "Fees are due net 30. days from invoice date.",
+      "keystrokes": [
+        " ",
+        "d",
+        "a",
+        "y",
+        "s",
+        " ",
+        "f",
+        "r",
+        "o",
+        "m",
+        " ",
+        "i",
+        "n",
+        "v",
+        "o",
+        "i",
+        "c",
+        "e",
+        " ",
+        "d",
+        "a",
+        "t",
+        "e",
+        "."
+      ]
+    }
+  ],
+  "wordDiffVectors": [
+    {
+      "id": "diff-01",
+      "textA": "The Provider shall deliver services within 30 days.",
+      "textB": "The Provider shall deliver enterprise services within 45 business days.",
+      "expectedAddedWords": 3,
+      "expectedRemovedWords": 1
+    },
+    {
+      "id": "diff-02",
+      "textA": "All disputes shall be governed by the laws of England and Wales.",
+      "textB": "All disputes shall be settled by arbitration governed by the laws of the State of Delaware.",
+      "expectedAddedWords": 7,
+      "expectedRemovedWords": 3
+    }
+  ]
+}
